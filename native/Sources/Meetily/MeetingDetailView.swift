@@ -161,6 +161,11 @@ struct MeetingDetailView: View {
                 await model.generateSummary(template: app.summaryTemplate)
             } else if model.summaryMarkdown == nil && !model.isSummarizing { tab = .transcript }
         }
+        .onChange(of: model.meta?.title) { _, t in
+            guard let t, !t.isEmpty, !titleFocused else { return }
+            title = t
+            if let i = app.meetings.firstIndex(where: { $0.id == model.meetingId }) { app.meetings[i].title = t }
+        }
         .onDisappear { model.stop() }
     }
 

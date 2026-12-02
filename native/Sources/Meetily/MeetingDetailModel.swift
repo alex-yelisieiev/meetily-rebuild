@@ -168,6 +168,10 @@ final class MeetingDetailModel {
                     summaryMarkdown = SummaryContent.markdown(from: r["data"]) ?? summaryMarkdown
                     if let d = r["data"] as? [String: Any] { summaryData = d }
                     summaryError = status == "completed" ? nil : ((r["error"] as? String) ?? "Summary generation \(status).")
+                    if status == "completed",
+                       let m = try? await engine.call("api_get_meeting_metadata", ["meetingId": meetingId], as: MeetingMetadata.self) {
+                        meta = m
+                    }
                     return
                 }
             }
