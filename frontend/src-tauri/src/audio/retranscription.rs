@@ -361,6 +361,9 @@ async fn run_retranscription<R: Runtime>(
                 segment_duration_sec
             ),
         );
+        // Whisper runs synchronously on this worker; yield so the bridge can
+        // forward the progress event to the native app before the next segment.
+        tokio::task::yield_now().await;
 
         // Skip very short segments (< 100ms of audio = 1600 samples at 16kHz)
         if segment.samples.len() < 1600 {

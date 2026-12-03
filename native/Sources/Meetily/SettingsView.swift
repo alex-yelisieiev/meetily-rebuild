@@ -12,7 +12,7 @@ struct SettingsView: View {
             Tab("About", systemImage: "info.circle") { AboutSettings() }
         }
         .frame(width: 640, height: 560)
-        .toolbarBackground(Color.white.opacity(0.06), for: .windowToolbar)
+        .toolbarBackground(Color(nsColor: NSColor.windowBackgroundColor.blended(withFraction: 0.06, of: .white) ?? .windowBackgroundColor), for: .windowToolbar)
         .toolbarBackgroundVisibility(.visible, for: .windowToolbar)
     }
 }
